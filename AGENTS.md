@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Movie picks come from one server function (`src/lib/recommend.functions.ts` → `recommend.server.ts`) calling the Lovable AI Gateway with a strict JSON schema; the browser never calls the model. Why: keeps the key and prompt on the server.
+- Posters are looked up on the server from the English Wikipedia API (no key) and may be null; every card must render without one. Why: no poster source with a key is connected.
+- A card's glow colour is read in the browser from the loaded poster (`src/lib/poster-color.ts`), falling back to the movie's first mood colour. Why: poster hosts allow cross-origin reads, and it avoids image decoding on the server.
+- Moods, their colours and labels live only in `src/lib/moods.ts` and the `--mood-*` tokens in `src/styles.css`. Why: tiles, tags and the model's schema must agree.
+- Visual effects are the `tile`, `glow-*`, `pill`, `label-mono` and `tile-in` utilities in `src/styles.css`; reuse them instead of new gradients or animations. Why: one consistent look.
+- The app is Arabic and right-to-left (`<html lang="ar" dir="rtl">`); wrap English mono labels in `dir="ltr"`. Why: mixed-direction text otherwise reorders.
