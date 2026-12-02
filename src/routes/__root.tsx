@@ -83,6 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "افلمني — وش مزاجك الليلة؟" },
       { name: "description", content: "اكتب مزاجك الليلة ونقترح لك أفلام تناسبه." },
+      { name: "theme-color", content: "#000000" },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "افلمني — وش مزاجك الليلة؟" },
       { property: "og:description", content: "اكتب مزاجك الليلة ونقترح لك أفلام تناسبه." },
@@ -95,7 +96,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
