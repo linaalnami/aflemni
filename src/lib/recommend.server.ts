@@ -26,7 +26,7 @@ Return exactly ${ASKED} real, well-known feature films that fit the mood, best f
 - title_en: the film's common English title (as listed on TMDB).
 - title_ar: the title as it is known in Arabic.
 - year: release year.
-- synopsis_ar: what the film is about, in one or two short sentences in Arabic, no spoilers.
+- synopsis_ar: what the film is about, in casual Saudi Arabic dialect: one short sentence of at most 15 words, written only in Arabic letters (no Latin letters or digits; write names and numbers in Arabic), no spoilers, no emojis.
 - reason_ar: one short, friendly sentence in Saudi Arabic dialect on why it fits the mood. No emojis.
 - moods: 1 to 2 tags from: light (funny, easy), romantic, mysterious (mystery, thriller), calm (quiet, thoughtful).
 Answer only by calling the movie_picks tool, with no other text.
@@ -111,7 +111,7 @@ export async function pickMovies(mood: string): Promise<RecommendResult> {
           titleEn: p.title_en,
           year: tmdb.year,
           rating: tmdb.rating,
-          synopsis: tmdb.overview || p.synopsis_ar,
+          synopsis: p.synopsis_ar,
           reason: p.reason_ar,
           moods: p.moods.length > 0 ? p.moods.slice(0, 2) : ["calm" as const],
           poster: tmdb.poster,

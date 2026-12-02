@@ -1,11 +1,10 @@
-// Looks a film up on TMDB for its poster, year, rating and Arabic synopsis.
+// Looks a film up on TMDB for its poster, year and rating.
 
 export type TmdbResult = {
   id: number;
   release_date?: string;
   vote_average?: number;
   vote_count?: number;
-  overview?: string;
   poster_path?: string | null;
 };
 
@@ -13,7 +12,6 @@ export type TmdbMovie = {
   id: number;
   year: number;
   rating: number | null;
-  overview: string;
   poster: string | null;
 };
 
@@ -31,7 +29,6 @@ export function toTmdbMovie(r: TmdbResult, fallbackYear: number): TmdbMovie {
     year: year > 0 ? year : fallbackYear,
     rating:
       r.vote_count && r.vote_average != null ? Math.round(r.vote_average * 10) / 10 : null,
-    overview: (r.overview ?? "").trim(),
     poster: r.poster_path ? `https://image.tmdb.org/t/p/w500${r.poster_path}` : null,
   };
 }
