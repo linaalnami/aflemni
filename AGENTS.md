@@ -31,8 +31,10 @@ use the editor.
 
 ## Project rules
 
-- Movie picks come from one server function (`src/lib/recommend.functions.ts` → `recommend.server.ts`) calling the Lovable AI Gateway with a strict JSON schema; the browser never calls the model. Why: keeps the key and prompt on the server.
-- Posters are looked up on the server from the English Wikipedia API (no key) and may be null; every card must render without one. Why: no poster source with a key is connected.
+- Movie picks come from one server function (`src/lib/recommend.functions.ts` → `recommend.server.ts`) calling the Anthropic Messages API directly with the user's own `ANTHROPIC_API_KEY` and a forced tool call for the JSON shape; the browser never calls the model. Why: the user asked for their own Claude key instead of the Lovable AI Gateway.
+- Poster, year, rating and Arabic synopsis come from TMDB on the server (`src/lib/tmdb.server.ts`, `TMDB_API_KEY`, either key kind); a film TMDB does not have is dropped, so the model is asked for more films than are shown. A poster may still be null; every card must render without one. Why: the user wants only films that exist on TMDB.
+- The watchlist lives only in the browser's localStorage through `useWatchlist` in `src/lib/watchlist.ts`, keyed by TMDB id; render it only after hydration. Why: the user asked for localStorage, not accounts.
+- Movie cards are the shared `src/components/MovieCard.tsx` on both results and watchlist. Why: one card layout.
 - A card's glow colour is read in the browser from the loaded poster (`src/lib/poster-color.ts`), falling back to the movie's first mood colour. Why: poster hosts allow cross-origin reads, and it avoids image decoding on the server.
 - Moods, their colours and labels live only in `src/lib/moods.ts` and the `--mood-*` tokens in `src/styles.css`. Why: tiles, tags and the model's schema must agree.
 - Visual effects are the `tile`, `glow-*`, `pill`, `label-mono` and `tile-in` utilities in `src/styles.css`; reuse them instead of new gradients or animations. Why: one consistent look.

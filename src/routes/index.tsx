@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
+import { glow, MoodPill, MovieCard } from "@/components/MovieCard";
 import { EXAMPLE_MOODS, MOOD_IDS, MOODS, type MoodId, type Movie } from "@/lib/moods";
-import { readPosterColor } from "@/lib/poster-color";
 import { recommendMovies } from "@/lib/recommend.functions";
 
 export const Route = createFileRoute("/")({
@@ -21,9 +21,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const glow = (color: string, delay = 0) =>
-  ({ "--glow": color, animationDelay: `${delay}ms` }) as CSSProperties;
-
 function Index() {
   const [text, setText] = useState("");
   const [filter, setFilter] = useState<MoodId | null>(null);
@@ -33,6 +30,7 @@ function Index() {
 
   const movies = picks.data?.movies ?? [];
   const failed = picks.isError || picks.data?.error != null;
+  const empty = !failed && picks.data != null && movies.length === 0;
   const showResults = picks.isPending || movies.length > 0;
 
   function submit(event: FormEvent) {
@@ -68,6 +66,9 @@ function Index() {
           Tonight
         </p>
         <h1 className="mt-2 text-6xl font-extralight leading-tight">افلمني</h1>
+        <Link to="/watchlist" className="pill mt-5">
+          أبغى أشاهده
+        </Link>
       </header>
 
       <form onSubmit={submit} className="tile tile-in p-5" style={glow("var(--mood-gray)")}>
@@ -87,7 +88,11 @@ function Index() {
         />
         <div className="mt-2 flex items-center justify-between gap-3">
           <p role="status" className="min-w-0 text-sm text-foreground">
-            {failed ? "ما ضبطت معنا، جرّب مرة ثانية." : ""}
+            {failed
+              ? "ما ضبطت معنا، جرّب مرة ثانية."
+              : empty
+                ? "ما لقينا شي يناسب، جرّب وصف ثاني."
+                : ""}
           </p>
           <button
             type="submit"
@@ -155,6 +160,9 @@ function Results(props: {
         <button type="button" onClick={onBack} className="pill" style={glow("var(--foreground)")}>
           مزاج ثاني
         </button>
+        <Link to="/watchlist" className="pill">
+          أبغى أشاهده
+        </Link>
         {present.length > 1 && (
           <>
             <button
@@ -174,9 +182,9 @@ function Results(props: {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {loading
-          ? MOOD_IDS.slice(0, 3).map((id, i) => (
+          ? [...MOOD_IDS, ...MOOD_IDS].slice(0, 6).map((id, i) => (
               <div
-                key={id}
+                key={i}
                 className="tile tile-in h-[32rem]"
                 style={glow(MOODS[id].color, 80 * i)}
               >
@@ -185,7 +193,7 @@ function Results(props: {
             ))
           : shown.map((movie, i) => (
               <MovieCard
-                key={`${movie.titleEn}-${movie.year}`}
+                key={movie.id}
                 movie={movie}
                 index={i}
                 onMood={onFilter}
@@ -193,71 +201,5 @@ function Results(props: {
             ))}
       </div>
     </main>
-  );
-}
-
-function MoodPill(props: { mood: MoodId; pressed?: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      {...(props.pressed === undefined ? {} : { "aria-pressed": props.pressed })}
-      onClick={props.onClick}
-      className="pill"
-      style={glow(MOODS[props.mood].color)}
-    >
-      {MOODS[props.mood].ar}
-    </button>
-  );
-}
-
-function MovieCard(props: { movie: Movie; index: number; onMood: (mood: MoodId) => void }) {
-  const { movie, index, onMood } = props;
-  const [posterColor, setPosterColor] = useState<string | null>(null);
-  const [posterFailed, setPosterFailed] = useState(false);
-  const moodColor = MOODS[movie.moods[0] ?? "calm"].color;
-  const poster = posterFailed ? null : movie.poster;
-
-  return (
-    <article
-      className="tile tile-in flex flex-col"
-      style={glow(posterColor ?? moodColor, 80 * index)}
-    >
-      <div className="relative aspect-[2/3] overflow-hidden bg-muted">
-        {poster ? (
-          <img
-            src={poster}
-            alt={`ملصق فيلم ${movie.titleAr}`}
-            crossOrigin="anonymous"
-            loading={index < 3 ? "eager" : "lazy"}
-            onLoad={(e) => setPosterColor(readPosterColor(e.currentTarget))}
-            onError={() => setPosterFailed(true)}
-            className="absolute inset-0 size-full object-cover"
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-end bg-tile p-6">
-            <div aria-hidden className="glow-top" />
-            <p className="text-4xl font-extralight leading-tight" dir="ltr">
-              {movie.titleEn}
-            </p>
-          </div>
-        )}
-      </div>
-
-      <div className="relative isolate flex flex-1 flex-col px-5 pb-6 pt-16">
-        <div aria-hidden className="glow-under" />
-        <h2 className="text-2xl font-light leading-snug">{movie.titleAr}</h2>
-        <p className="label-mono mt-2 text-muted-foreground" dir="ltr">
-          {movie.titleEn} · {movie.year}
-        </p>
-        <p className="mt-3 flex-1 text-base font-light leading-relaxed text-foreground/85">
-          {movie.reason}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {movie.moods.map((id) => (
-            <MoodPill key={id} mood={id} onClick={() => onMood(id)} />
-          ))}
-        </div>
-      </div>
-    </article>
   );
 }

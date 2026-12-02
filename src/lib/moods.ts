@@ -16,9 +16,14 @@ export const EXAMPLE_MOODS: { mood: MoodId; text: string }[] = [
 ];
 
 export type Movie = {
+  /** TMDB movie id; also the key in the watchlist. */
+  id: number;
   titleAr: string;
   titleEn: string;
   year: number;
+  /** TMDB score out of 10; null when nobody has voted yet. */
+  rating: number | null;
+  synopsis: string;
   reason: string;
   moods: MoodId[];
   poster: string | null;
