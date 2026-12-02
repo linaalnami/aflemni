@@ -26,11 +26,7 @@ Return exactly ${ASKED} real, well-known feature films that fit the mood, best f
 - title_en: the film's common English title (as listed on TMDB).
 - title_ar: the title as it is known in Arabic.
 - year: release year.
-- synopsis_ar: one warm, casual sentence in Saudi Arabic dialect that tells the viewer what kind of film it is and how it feels to watch, speaking to them directly. About 9 to 12 words, written only in Arabic letters (no Latin letters or digits), no plot details, no spoilers, no emojis. Match these examples exactly in tone and length:
-  3 Idiots: "كوميديا هندية فيها ضحك وصداقة ومواقف تشدّك وتوسّع صدرك."
-  Amélie: "إذا ودّك تغيّر جو، هالفيلم الفرنسي بألوانه وحكايته اللطيفة يروّقك."
-  Back to the Future: "مغامرة خفيفة ومليانة مفاجآت، تطرد الزهق وتخليك مندمج من البداية."
-  Describe the film itself here; do not repeat what reason_ar says.
+- synopsis_ar: what the film is about, in casual Saudi Arabic dialect: one short sentence of at most 15 words, written only in Arabic letters (no Latin letters or digits; write names and numbers in Arabic), no spoilers, no emojis.
 - reason_ar: one short, friendly sentence in Saudi Arabic dialect on why it fits the mood. No emojis.
 - moods: 1 to 2 tags from: light (funny, easy), romantic, mysterious (mystery, thriller), calm (quiet, thoughtful).
 Answer only by calling the movie_picks tool, with no other text.
