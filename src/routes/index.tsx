@@ -131,7 +131,7 @@ function Index() {
               className="tile-poster group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:scale-100"
             />
             <span aria-hidden className="tile-veil" />
-            <span aria-hidden className="glow-top opacity-45" />
+            <span aria-hidden className="glow-top opacity-20" />
             <span className="text-base font-light leading-snug">{example.text}</span>
             <span className="label-mono mt-3 text-muted-foreground" dir="ltr">
               {MOODS[example.mood].en}
