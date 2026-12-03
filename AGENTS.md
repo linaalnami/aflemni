@@ -40,3 +40,4 @@ use the editor.
 - Moods, their colours and labels live only in `src/lib/moods.ts` and the `--mood-*` tokens in `src/styles.css`. Why: tiles, tags and the model's schema must agree.
 - Visual effects are the `tile`, `glow-*`, `pill`, `label-mono` and `tile-in` utilities in `src/styles.css`; reuse them instead of new gradients or animations. Why: one consistent look.
 - The app is Arabic and right-to-left (`<html lang="ar" dir="rtl">`); wrap English mono labels in `dir="ltr"`. Why: mixed-direction text otherwise reorders.
+- App icons and `manifest.webmanifest` are real files in `public/` (favicon, 192/512 manifest icons, apple-touch-icon), linked from `__root.tsx` head; installability is manifest-only, no service worker. Why: the user asked for a home-screen icon, not offline use.
