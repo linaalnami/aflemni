@@ -38,7 +38,7 @@ use the editor.
 - Movie cards are the shared `src/components/MovieCard.tsx` on both results and watchlist. Why: one card layout.
 - A card's glow colour is read in the browser from the loaded poster (`src/lib/poster-color.ts`), falling back to the movie's first mood colour. Why: poster hosts allow cross-origin reads, and it avoids image decoding on the server.
 - Moods, their colours and labels live only in `src/lib/moods.ts` and the `--mood-*` tokens in `src/styles.css`. Why: tiles, tags and the model's schema must agree.
-- Visual effects are the `tile`, `glow-*`, `pill`, `label-mono` and `tile-in` utilities in `src/styles.css`; reuse them instead of new gradients or animations. Why: one consistent look.
+- Visual effects are the `tile`, `glow-*`, `pill`, `label-mono` and `tile-in` utilities in `src/styles.css`; reuse them instead of new gradients or animations. The one gradient is `--field-gradient`, used only by the mood field (`field`) and its send button (`field-send`). Why: one consistent look; the user asked for the gradient on the input only.
 - The app is Arabic and right-to-left (`<html lang="ar" dir="rtl">`); wrap English mono labels in `dir="ltr"`. Why: mixed-direction text otherwise reorders.
 - App icons and `manifest.webmanifest` are real files in `public/` (favicon, 192/512 manifest icons, apple-touch-icon), linked from `__root.tsx` head; installability is manifest-only, no service worker. Why: the user asked for a home-screen icon, not offline use.
 - Example mood tiles use poster URLs stored in `EXAMPLE_MOODS` (`src/lib/moods.ts`), looked up on TMDB once at authoring time, drawn with `tile-poster` + `tile-veil`; never search TMDB to render the home screen. Why: the user wants no TMDB lookup on page load.

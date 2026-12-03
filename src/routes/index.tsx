@@ -71,38 +71,68 @@ function Index() {
         </Link>
       </header>
 
-      <form onSubmit={submit} className="tile tile-in p-5" style={glow("var(--mood-gray)")}>
-        <div aria-hidden className="glow-bottom" />
-        <label htmlFor="mood" className="block text-2xl font-light">
+      <form onSubmit={submit} className="field tile-in p-4 sm:p-5">
+        <label htmlFor="mood" className="block px-1 text-2xl font-light">
           وش مزاجك الليلة؟
         </label>
-        <textarea
-          id="mood"
-          ref={inputRef}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          maxLength={300}
-          rows={3}
-          placeholder="اكتب اللي بخاطرك…"
-          className="mt-3 w-full resize-none bg-transparent text-lg font-light leading-relaxed placeholder:text-muted-foreground focus:outline-hidden"
-        />
-        <div className="mt-2 flex items-center justify-between gap-3">
-          <p role="status" className="min-w-0 text-sm text-foreground">
-            {failed
-              ? "ما ضبطت معنا، جرّب مرة ثانية."
-              : empty
-                ? "ما لقينا شي يناسب، جرّب وصف ثاني."
-                : ""}
-          </p>
+        <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            className="size-5 shrink-0 text-muted-foreground"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <textarea
+            id="mood"
+            ref={inputRef}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                e.currentTarget.form?.requestSubmit();
+              }
+            }}
+            maxLength={300}
+            rows={2}
+            enterKeyHint="send"
+            placeholder="اكتب مزاجك هنا... مثلاً: أبغى شي يضحك"
+            className="min-w-0 resize-none bg-transparent text-base font-light leading-relaxed placeholder:text-muted-foreground focus:outline-hidden sm:text-lg"
+          />
           <button
             type="submit"
+            aria-label="اقترح لي"
             disabled={!text.trim()}
-            className="pill shrink-0 px-6 disabled:opacity-60"
-            style={glow("var(--foreground)")}
+            className="field-send"
           >
-            اقترح لي
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-5"
+            >
+              <path d="M19 12H5" />
+              <path d="m11 6-6 6 6 6" />
+            </svg>
           </button>
         </div>
+        <p role="status" className="px-1 text-sm text-foreground empty:hidden mt-3">
+          {failed
+            ? "ما ضبطت معنا، جرّب مرة ثانية."
+            : empty
+              ? "ما لقينا شي يناسب، جرّب وصف ثاني."
+              : ""}
+        </p>
       </form>
 
       <p className="label-mono px-2 pt-4 text-muted-foreground" dir="ltr">

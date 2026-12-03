@@ -122,6 +122,9 @@
   --mood-coral: oklch(0.73 0.17 28);
   --mood-lavender: oklch(0.67 0.13 285);
   --mood-gray: oklch(0.52 0 0);
+  /* Third stop of the mood field's border and send button, after coral and lavender. */
+  --accent-teal: oklch(0.76 0.11 190);
+  --field-gradient: linear-gradient(to left, var(--mood-coral), var(--mood-lavender), var(--accent-teal));
 }
 
 @layer base {
@@ -188,7 +191,7 @@
   height: calc(100% + 20px);
   max-width: none;
   object-fit: cover;
-  filter: blur(3px);
+  filter: blur(2px);
   transition: transform 500ms ease-out;
   pointer-events: none;
   @media (prefers-reduced-motion: reduce) {
@@ -202,9 +205,63 @@
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background-color: color-mix(in oklab, var(--background) 65%, transparent);
+  background-color: color-mix(in oklab, var(--background) 50%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--glow, var(--foreground)) 35%, transparent);
   pointer-events: none;
+}
+
+/* The mood text field: tinted dark surface, thin coral-lavender-teal border, faint glow that
+   strengthens while the field inside it has focus. */
+@utility field {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: var(--radius-tile);
+  background:
+    linear-gradient(
+        color-mix(in oklab, var(--mood-lavender) 7%, var(--tile)),
+        color-mix(in oklab, var(--mood-lavender) 7%, var(--tile))
+      )
+      padding-box,
+    var(--field-gradient) border-box;
+  box-shadow:
+    14px 0 34px -22px var(--mood-coral),
+    0 0 30px -20px var(--mood-lavender),
+    -14px 0 34px -22px var(--accent-teal);
+  transition: box-shadow 200ms ease-out;
+  &:focus-within {
+    box-shadow:
+      14px 0 40px -12px var(--mood-coral),
+      0 0 36px -10px var(--mood-lavender),
+      -14px 0 40px -12px var(--accent-teal);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Round send button filled with the field's gradient; fades while disabled. */
+@utility field-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: var(--field-gradient);
+  color: var(--primary-foreground);
+  transition: opacity 200ms ease-out;
+  &:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 @utility label-mono {
