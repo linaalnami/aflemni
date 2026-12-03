@@ -6,9 +6,9 @@ import { useWatchlist } from "@/lib/watchlist";
 export const Route = createFileRoute("/watchlist")({
   head: () => ({
     meta: [
-      { title: "أبغى أشاهده — افلمني" },
+      { title: "أبغى أشاهده — أفلمني" },
       { name: "description", content: "الأفلام اللي حفظتها عشان تشوفها بعدين." },
-      { property: "og:title", content: "أبغى أشاهده — افلمني" },
+      { property: "og:title", content: "أبغى أشاهده — أفلمني" },
       { property: "og:description", content: "الأفلام اللي حفظتها عشان تشوفها بعدين." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "افلمني — وش مزاجك الليلة؟" },
+      { title: "أفلمني — وش مزاجك الليلة؟" },
       { name: "description", content: "اكتب مزاجك الليلة ونقترح لك أفلام تناسبه." },
       { name: "theme-color", content: "#000000" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "افلمني — وش مزاجك الليلة؟" },
+      { property: "og:title", content: "أفلمني — وش مزاجك الليلة؟" },
       { property: "og:description", content: "اكتب مزاجك الليلة ونقترح لك أفلام تناسبه." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

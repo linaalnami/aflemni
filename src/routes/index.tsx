@@ -10,10 +10,10 @@ import { recommendMovies } from "@/lib/recommend.functions";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "افلمني — وش مزاجك الليلة؟" },
-      { name: "description", content: "اكتب مزاجك الليلة وافلمني يقترح لك أفلام تناسبه." },
-      { property: "og:title", content: "افلمني — وش مزاجك الليلة؟" },
-      { property: "og:description", content: "اكتب مزاجك الليلة وافلمني يقترح لك أفلام تناسبه." },
+      { title: "أفلمني — وش مزاجك الليلة؟" },
+      { name: "description", content: "اكتب مزاجك الليلة وأفلمني يقترح لك أفلام تناسبه." },
+      { property: "og:title", content: "أفلمني — وش مزاجك الليلة؟" },
+      { property: "og:description", content: "اكتب مزاجك الليلة وأفلمني يقترح لك أفلام تناسبه." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -65,7 +65,7 @@ function Index() {
         <p className="label-mono text-muted-foreground" dir="ltr">
           Tonight
         </p>
-        <h1 className="mt-2 text-6xl font-extralight leading-tight">افلمني</h1>
+        <h1 className="mt-2 text-6xl font-extralight leading-tight">أفلمني</h1>
         <Link to="/watchlist" className="pill mt-5">
           أبغى أشاهده
         </Link>
