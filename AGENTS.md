@@ -41,3 +41,4 @@ use the editor.
 - Visual effects are the `tile`, `glow-*`, `pill`, `label-mono` and `tile-in` utilities in `src/styles.css`; reuse them instead of new gradients or animations. Why: one consistent look.
 - The app is Arabic and right-to-left (`<html lang="ar" dir="rtl">`); wrap English mono labels in `dir="ltr"`. Why: mixed-direction text otherwise reorders.
 - App icons and `manifest.webmanifest` are real files in `public/` (favicon, 192/512 manifest icons, apple-touch-icon), linked from `__root.tsx` head; installability is manifest-only, no service worker. Why: the user asked for a home-screen icon, not offline use.
+- Example mood tiles use poster URLs stored in `EXAMPLE_MOODS` (`src/lib/moods.ts`), looked up on TMDB once at authoring time, drawn with `tile-poster` + `tile-veil`; never search TMDB to render the home screen. Why: the user wants no TMDB lookup on page load.

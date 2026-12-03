@@ -9,10 +9,29 @@ export const MOODS: Record<MoodId, { ar: string; en: string; color: string }> = 
   calm: { ar: "هادي وعميق", en: "Calm", color: "var(--mood-gray)" },
 };
 
-export const EXAMPLE_MOODS: { mood: MoodId; text: string }[] = [
-  { mood: "light", text: "أبي شي خفيف يضحّكني وينسّيني اليوم" },
-  { mood: "romantic", text: "أبي فيلم رومانسي يدفّي القلب" },
-  { mood: "mysterious", text: "أبي غموض يخليني أفكر فيه للصبح" },
+// Each example tile sits on a well-known film's poster. The poster paths were looked up on
+// TMDB once and are stored here, so the home screen never searches TMDB.
+const tmdbPoster = (path: string) => `https://image.tmdb.org/t/p/w500${path}`;
+
+export const EXAMPLE_MOODS: { mood: MoodId; text: string; film: string; poster: string }[] = [
+  {
+    mood: "light",
+    text: "أبي شي خفيف يضحّكني وينسّيني اليوم",
+    film: "The Hangover",
+    poster: tmdbPoster("/A0uS9rHR56FeBtpjVki16M5xxSW.jpg"),
+  },
+  {
+    mood: "romantic",
+    text: "أبي فيلم رومانسي يدفّي القلب",
+    film: "La La Land",
+    poster: tmdbPoster("/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg"),
+  },
+  {
+    mood: "mysterious",
+    text: "أبي غموض يخليني أفكر فيه للصبح",
+    film: "Shutter Island",
+    poster: tmdbPoster("/nrmXQ0zcZUL8jFLrakWc90IR8z9.jpg"),
+  },
 ];
 
 export type Movie = {

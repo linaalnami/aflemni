@@ -115,12 +115,23 @@ function Index() {
             key={example.mood}
             type="button"
             onClick={() => useExample(example.text)}
-            className={`tile tile-in flex flex-col justify-end p-5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+            className={`group tile tile-in flex flex-col justify-end p-5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
               i === 2 ? "col-span-2 h-56" : "h-72"
             }`}
             style={glow(MOODS[example.mood].color, 80 * (i + 1))}
           >
-            <span aria-hidden className="glow-top" />
+            <img
+              src={example.poster}
+              alt=""
+              width={500}
+              height={750}
+              onError={(e) => {
+                e.currentTarget.hidden = true;
+              }}
+              className="tile-poster group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:scale-100"
+            />
+            <span aria-hidden className="tile-veil" />
+            <span aria-hidden className="glow-top opacity-45" />
             <span className="text-base font-light leading-snug">{example.text}</span>
             <span className="label-mono mt-3 text-muted-foreground" dir="ltr">
               {MOODS[example.mood].en}
