@@ -24,7 +24,7 @@ type Pick = z.infer<typeof pickSchema>["movies"][number];
 const INSTRUCTIONS = `You pick movies for someone based on the mood they describe for tonight.
 Return exactly ${ASKED} real, well-known feature films that fit the mood, best fit first, varied in era and country.
 - title_en: the film's common English title (as listed on TMDB).
-- title_ar: the title as it is known in Arabic.
+- title_ar: a short, faithful translation of the original title into Modern Standard Arabic (فصحى), never dialect; transliterate proper names.
 - year: release year.
 - synopsis_ar: what the film is about, in casual Saudi Arabic dialect: one short sentence of at most 15 words, written only in Arabic letters (no Latin letters or digits; write names and numbers in Arabic), no spoilers, no emojis.
 - reason_ar: one short, friendly sentence in Saudi Arabic dialect on why it fits the mood. No emojis.
@@ -107,7 +107,8 @@ export async function pickMovies(mood: string): Promise<RecommendResult> {
         if (!tmdb) return null;
         return {
           id: tmdb.id,
-          titleAr: p.title_ar,
+          // TMDB's official Arabic title when it has one, otherwise the model's MSA translation.
+          titleAr: tmdb.titleAr ?? p.title_ar,
           titleEn: p.title_en,
           year: tmdb.year,
           rating: tmdb.rating,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Movie } from "@/lib/moods";
-import { chooseMatch } from "@/lib/tmdb.server";
+import { chooseMatch, officialArabicTitle } from "@/lib/tmdb.server";
 import { addMovie, parseWatchlist, removeMovie } from "@/lib/watchlist";
 
 const movie = (id: number): Movie => ({
@@ -46,5 +46,16 @@ describe("TMDB matching", () => {
       { id: 2, release_date: "2002-01-10" },
     ];
     expect(chooseMatch(results, 2001)?.id).toBe(2);
+  });
+});
+
+describe("official Arabic title", () => {
+  it("uses TMDB's Arabic title when it has one", () => {
+    expect(officialArabicTitle(" العرّاب ")).toBe("العرّاب");
+  });
+
+  it("is missing when TMDB falls back to a non-Arabic title", () => {
+    expect(officialArabicTitle("The Godfather")).toBeNull();
+    expect(officialArabicTitle(undefined)).toBeNull();
   });
 });
