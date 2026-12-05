@@ -6,7 +6,7 @@ export const MOODS: Record<MoodId, { ar: string; en: string; color: string }> = 
   light: { ar: "خفيف ويضحّك", en: "Light", color: "var(--mood-peach)" },
   romantic: { ar: "رومانسي", en: "Romantic", color: "var(--mood-coral)" },
   mysterious: { ar: "غامض", en: "Mystery", color: "var(--mood-lavender)" },
-  calm: { ar: "هادي وعميق", en: "Calm", color: "var(--mood-gray)" },
+  calm: { ar: "هادي وعميق", en: "Calm", color: "var(--mood-teal)" },
 };
 
 // Each example tile sits on a well-known film's poster. The poster paths were looked up on

@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useRef, useState, type FormEvent } from "react";
 
-import { glow, MoodPill, MovieCard } from "@/components/MovieCard";
+import { MoodPill, MovieCard, tone } from "@/components/MovieCard";
 import { EXAMPLE_MOODS, MOOD_IDS, MOODS, type MoodId, type Movie } from "@/lib/moods";
 import { recommendMovies } from "@/lib/recommend.functions";
 
@@ -62,17 +62,17 @@ function Index() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-3 px-4 pb-10 pt-8">
       <header className="pb-4 text-center">
-        <p className="label-mono text-muted-foreground" dir="ltr">
+        <p className="label-caps text-muted-foreground" dir="ltr">
           Tonight
         </p>
-        <h1 className="mt-2 text-6xl font-extralight leading-tight">أفلمني</h1>
+        <h1 className="mt-2 text-6xl font-semibold leading-tight">أفلمني</h1>
         <Link to="/watchlist" className="pill mt-5">
-          أبغى أشاهده
+          قائمة المشاهدة
         </Link>
       </header>
 
       <form onSubmit={submit} className="field tile-in p-4 sm:p-5">
-        <label htmlFor="mood" className="block px-1 text-2xl font-light">
+        <label htmlFor="mood" className="block px-1 text-2xl font-semibold">
           وش مزاجك الليلة؟
         </label>
         <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
@@ -102,8 +102,7 @@ function Index() {
             maxLength={300}
             rows={2}
             enterKeyHint="send"
-            placeholder="اكتب مزاجك هنا... مثلاً: أبغى شي يضحك"
-            className="min-w-0 resize-none bg-transparent text-base font-light leading-relaxed placeholder:text-muted-foreground focus:outline-hidden sm:text-lg"
+            className="min-w-0 resize-none bg-transparent text-base leading-relaxed focus:outline-hidden sm:text-lg"
           />
           <button
             type="submit"
@@ -135,7 +134,7 @@ function Index() {
         </p>
       </form>
 
-      <p className="label-mono px-2 pt-4 text-muted-foreground" dir="ltr">
+      <p className="label-caps px-2 pt-4 text-muted-foreground" dir="ltr">
         Or pick a mood
       </p>
 
@@ -148,7 +147,7 @@ function Index() {
             className={`group tile tile-in flex flex-col justify-end p-5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
               i === 2 ? "col-span-2 h-56" : "h-72"
             }`}
-            style={glow(MOODS[example.mood].color, 80 * (i + 1))}
+            style={tone(MOODS[example.mood].color, 80 * (i + 1))}
           >
             <img
               src={example.poster}
@@ -161,9 +160,8 @@ function Index() {
               className="tile-poster group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:scale-100"
             />
             <span aria-hidden className="tile-veil" />
-            <span aria-hidden className="glow-top opacity-20" />
-            <span className="text-base font-light leading-snug">{example.text}</span>
-            <span className="label-mono mt-3 text-muted-foreground" dir="ltr">
+            <span className="text-base leading-snug">{example.text}</span>
+            <span className="label-caps mt-3 text-muted-foreground" dir="ltr">
               {MOODS[example.mood].en}
             </span>
           </button>
@@ -188,21 +186,34 @@ function Results(props: {
   return (
     <main className="mx-auto min-h-screen w-full max-w-5xl px-4 pb-12 pt-8">
       <header className="pb-6 text-center">
-        <p className="label-mono text-muted-foreground" dir="ltr">
+        <p className="label-caps text-muted-foreground" dir="ltr">
           Your picks
         </p>
-        <h1 className="mt-2 text-5xl font-extralight leading-tight sm:text-6xl">
+        <h1 className="mt-2 text-5xl font-semibold leading-tight sm:text-6xl">
           {loading ? "ثواني بس…" : "هذي لك الليلة"}
         </h1>
-        <p className="mx-auto mt-3 max-w-md text-base font-light text-muted-foreground">«{mood}»</p>
+        <p className="mx-auto mt-3 max-w-md text-base text-muted-foreground">«{mood}»</p>
       </header>
 
       <div className="flex flex-wrap items-center justify-center gap-2 pb-6">
-        <button type="button" onClick={onBack} className="pill" style={glow("var(--foreground)")}>
-          مزاج ثاني
+        <button type="button" onClick={onBack} className="pill">
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-4 shrink-0"
+          >
+            <path d="m4 11 8-7 8 7" />
+            <path d="M6 10v10h12V10" />
+          </svg>
+          الرئيسية
         </button>
         <Link to="/watchlist" className="pill">
-          أبغى أشاهده
+          قائمة المشاهدة
         </Link>
         {present.length > 1 && (
           <>
@@ -223,14 +234,12 @@ function Results(props: {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {loading
-          ? [...MOOD_IDS, ...MOOD_IDS].slice(0, 6).map((id, i) => (
+          ? Array.from({ length: 6 }, (_, i) => (
               <div
                 key={i}
                 className="tile tile-in h-[32rem]"
-                style={glow(MOODS[id].color, 80 * i)}
-              >
-                <div aria-hidden className="glow-top opacity-60" />
-              </div>
+                style={{ animationDelay: `${80 * i}ms` }}
+              />
             ))
           : shown.map((movie, i) => (
               <MovieCard

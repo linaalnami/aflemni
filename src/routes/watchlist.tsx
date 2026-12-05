@@ -1,14 +1,14 @@
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
-import { glow, MovieCard } from "@/components/MovieCard";
+import { MovieCard } from "@/components/MovieCard";
 import { useWatchlist } from "@/lib/watchlist";
 
 export const Route = createFileRoute("/watchlist")({
   head: () => ({
     meta: [
-      { title: "أبغى أشاهده — أفلمني" },
+      { title: "قائمة المشاهدة — أفلمني" },
       { name: "description", content: "الأفلام اللي حفظتها عشان تشوفها بعدين." },
-      { property: "og:title", content: "أبغى أشاهده — أفلمني" },
+      { property: "og:title", content: "قائمة المشاهدة — أفلمني" },
       { property: "og:description", content: "الأفلام اللي حفظتها عشان تشوفها بعدين." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,23 +25,22 @@ function Watchlist() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-5xl px-4 pb-12 pt-8">
       <header className="pb-6 text-center">
-        <p className="label-mono text-muted-foreground" dir="ltr">
+        <p className="label-caps text-muted-foreground" dir="ltr">
           Watchlist
         </p>
-        <h1 className="mt-2 text-5xl font-extralight leading-tight sm:text-6xl">أبغى أشاهده</h1>
+        <h1 className="mt-2 text-5xl font-semibold leading-tight sm:text-6xl">قائمة المشاهدة</h1>
       </header>
 
       <div className="flex justify-center pb-6">
-        <Link to="/" className="pill" style={glow("var(--foreground)")}>
+        <Link to="/" className="pill">
           مزاج جديد
         </Link>
       </div>
 
       {ready && movies.length === 0 && (
-        <div className="tile tile-in mx-auto max-w-xl p-10 text-center" style={glow("var(--mood-gray)")}>
-          <div aria-hidden className="glow-bottom" />
-          <p className="text-xl font-light">قائمتك فاضية للحين.</p>
-          <p className="mt-2 text-base font-light text-muted-foreground">
+        <div className="tile tile-in mx-auto max-w-xl p-10 text-center">
+          <p className="text-xl font-semibold">قائمتك فاضية للحين.</p>
+          <p className="mt-2 text-base text-muted-foreground">
             اضغط «أضف للقائمة» على أي فيلم يعجبك وبتلقاه هنا.
           </p>
         </div>

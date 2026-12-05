@@ -1,4 +1,4 @@
-// The "أبغى أشاهده" list, kept in this browser's localStorage.
+// The "قائمة المشاهدة" list, kept in this browser's localStorage.
 import { useSyncExternalStore } from "react";
 import type { Movie } from "./moods";
 
