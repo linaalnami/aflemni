@@ -39,7 +39,8 @@ async function search(key: string, params: Record<string, string>): Promise<Tmdb
   const bearer = key.startsWith("eyJ");
   url.search = new URLSearchParams({
     ...params,
-    language: "ar",
+    // en-US so poster_path is the original English poster, not a localized (Arabic) one.
+    language: "en-US",
     include_adult: "false",
     ...(bearer ? {} : { api_key: key }),
   }).toString();

@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 
 - Movie picks come from one server function (`src/lib/recommend.functions.ts` → `recommend.server.ts`) calling the Anthropic Messages API directly with the user's own `ANTHROPIC_API_KEY` and a tool (`tool_choice: auto`; the model rejects forced tool calls) for the JSON shape; the browser never calls the model. Why: the user asked for their own Claude key instead of the Lovable AI Gateway.
-- Poster, year and rating come from TMDB on the server (`src/lib/tmdb.server.ts`, `TMDB_API_KEY`, either key kind); a film TMDB does not have is dropped, so the model is asked for more films than are shown. A poster may still be null; every card must render without one. Why: the user wants only films that exist on TMDB.
+- Poster, year and rating come from TMDB on the server (`src/lib/tmdb.server.ts`, `TMDB_API_KEY`, either key kind); a film TMDB does not have is dropped, so the model is asked for more films than are shown. TMDB is searched with `language=en-US` so the poster is the original English one, never a localized one. A poster may still be null; every card must render without one. Why: the user wants only films that exist on TMDB.
 - The watchlist lives only in the browser's localStorage through `useWatchlist` in `src/lib/watchlist.ts`, keyed by TMDB id; render it only after hydration. Why: the user asked for localStorage, not accounts.
 - The synopsis is written by the model (rules in the prompt in `recommend.server.ts`), never TMDB's overview. Why: the user wants it short and in Saudi dialect.
 - Movie cards are the shared `src/components/MovieCard.tsx` on both results and watchlist. Why: one card layout.
