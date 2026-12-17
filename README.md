@@ -2,7 +2,7 @@
 
 Tell it your mood, and it picks the movie for tonight.
 
-**Live app:** https://aflemni.lovable.app
+**Live demo:** available on request. Feel free to reach out at linaalnamiii@gmail.com
 
 ## ✨ Features
 
