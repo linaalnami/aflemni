@@ -23,11 +23,10 @@ Tell it your mood, and it picks the movie for tonight.
     npm install
     npm run dev
 
-
- ## Screenshots
- <img width="1280" height="921" alt="WhatsApp Image 2026-12-17 at 7 14 02 PM" src="https://github.com/user-attachments/assets/ad32b524-7176-44fd-a8ad-26e0ce9a1bc7" />
- <img width="1280" height="973" alt="WhatsApp Image 2026-12-17 at 7 11 56 PM" src="https://github.com/user-attachments/assets/cf77fa4d-2487-4f7c-926d-a237e6d9c3be" />
- <img width="1280" height="992" alt="WhatsApp Image 2026-12-17 at 7 03 01 PM" src="https://github.com/user-attachments/assets/6044f51f-054e-4947-8401-23b9607676d7" />
+## 📸 Screenshots
+ <img width="800"   alt="1. Home: tell it your mood" src="https://github.com/user-attachments/assets/ad32b524-7176-44fd-a8ad-26e0ce9a1bc7" />
+ <img width="800"  alt="2. Your picks for tonight" src="https://github.com/user-attachments/assets/cf77fa4d-2487-4f7c-926d-a237e6d9c3be" />
+ <img width="800"  alt="3. Watchlist" src="https://github.com/user-attachments/assets/6044f51f-054e-4947-8401-23b9607676d7" />
 
     
     
