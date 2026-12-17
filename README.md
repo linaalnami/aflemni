@@ -22,12 +22,12 @@ npm run dev
 
 
 2. Your picks for tonight
-   <img width="800"  alt="WhatsApp Image 2026-12-17 at 7 11 56 PM" src="https://github.com/user-attachments/assets/6188094b-22f8-4504-83c8-680378e7eae7" />
+<img width="800"  alt="WhatsApp Image 2026-12-17 at 7 11 56 PM" src="https://github.com/user-attachments/assets/6188094b-22f8-4504-83c8-680378e7eae7" />
 
 
 
-3. Watchlist
-   <img width="800"  alt="WhatsApp Image 2026-12-17 at 7 03 01 PM" src="https://github.com/user-attachments/assets/f289d98e-1219-4e28-98ba-74d4e28181a4" />
+4. Watchlist
+<img width="800"  alt="WhatsApp Image 2026-12-17 at 7 03 01 PM" src="https://github.com/user-attachments/assets/f289d98e-1219-4e28-98ba-74d4e28181a4" />
 
    
 
